@@ -199,6 +199,10 @@ def _build_parser() -> argparse.ArgumentParser:
                    help="Skip Linear data (git only)")
     p.add_argument("--json", action="store_true", help="JSON output")
 
+    # -- report delivery --
+    p = sub.add_parser("report-delivery", help="Report verified outcomes from offline evidence")
+    p.add_argument("--evidence", required=True, metavar="PATH", help="Delivery evidence JSON file")
+
     # -- report performance --
     p = sub.add_parser("report-performance", help="Individual performance report")
     p.add_argument("--member", help="Filter by member")
@@ -458,7 +462,7 @@ def _rewrite_args(argv: list[str]) -> list[str]:
             "sync-github", "sync-linear", "sync-slack", "sync-snapshot", "sync-backfill",
             "report-performance", "report-team", "report-progress",
             "report-git", "report-dashboard", "report-stale", "report-custom",
-            "report-analysis",
+            "report-analysis", "report-delivery",
             "plan-cycle", "plan-career",
             "coach-analyze", "coach-risks", "coach-star", "coach-suggest",
             "coach-outliers", "coach-investigate", "coach-audit",
@@ -597,6 +601,10 @@ def main(argv: list[str] | None = None) -> None:
     elif args.command == "sync-backfill":
         from ascend.commands.sync import cmd_sync_backfill
         cmd_sync_backfill(args)
+
+    elif args.command == "report-delivery":
+        from ascend.commands.delivery import cmd_report_delivery
+        cmd_report_delivery(args)
 
     elif args.command == "report-performance":
         from ascend.commands.report import cmd_report_performance
