@@ -175,6 +175,24 @@ Navigate with number keys (1-6), arrow keys, mouse clicks. Press `Ctrl+P` for th
 | `ascend report stale` | Stale high-priority/urgent tickets (`--save`, `--all`) |
 | `ascend report custom PROMPT` | Free-form AI-powered report |
 
+#### Offline delivery evidence
+
+```sh
+ascend report-delivery --evidence ./delivery-evidence.json
+```
+
+The command emits JSON and does not sync or call a provider. The evidence
+document has `schema: "ascend-delivery-evidence/1"`, `available_days` (a positive
+number or null), and `changes`. Each change has `id`, `head` (a lowercase
+40-character commit SHA), `outcome_id`, and `evidence`. An evidence entry has
+`kind`, `head`, `state`, and an artifact `ref`.
+
+Use the report to distinguish observed AI use, correctness, tests, diligence,
+and AI verification questions. Evidence for another head does not count.
+Verified outcomes are deduplicated by outcome ID; the rate is unknown when
+available days are unknown. Use synthetic or scrubbed input: the report returns
+accepted artifact references.
+
 ### Planning
 | Command | Description |
 |---------|-------------|
